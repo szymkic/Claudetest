@@ -1,0 +1,10 @@
+{
+  "inbox_channel_ids": [111111111111111111],
+  "delete_original": true,
+  "tags": {
+    "🎵": { "name": "Muzyka", "channel_id": 222222222222222222 },
+    "😂": { "name": "Śmieszne", "channel_id": 333333333333333333 },
+    "🎮": { "name": "Gry", "channel_id": 444444444444444444 },
+    "📚": { "name": "Nauka", "channel_id": 555555555555555555 }
+  }
+}
