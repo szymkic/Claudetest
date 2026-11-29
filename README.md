@@ -27,6 +27,10 @@ wiadomości), a oryginał jest usuwany.
 
 ## config.json
 
+Zamiast pliku możesz ustawić zmienną środowiskową `CONFIG_JSON` z całą
+zawartością `config.json` (przydatne na hostingu bez dostępu do plików).
+Ma ona pierwszeństwo przed plikiem.
+
 - `inbox_channel_ids` – kanały, na których bot nasłuchuje filmów.
 - `tags` – emoji → `{ "name", "channel_id" }` (kanał docelowy).
 - `delete_original` – czy usuwać oryginał po przeniesieniu (domyślnie `true`).

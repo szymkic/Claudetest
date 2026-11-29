@@ -30,8 +30,14 @@ MAX_CONTENT = 1800  # Discord pozwala na 2000 znaków, zostawiamy zapas na nagł
 
 
 def load_config() -> dict:
-    with CONFIG_PATH.open(encoding="utf-8") as f:
-        cfg = json.load(f)
+    # Zmienna CONFIG_JSON (zawartość config.json) ma pierwszeństwo przed plikiem -
+    # wygodne na hostingach, gdzie nie ma jak dodać pliku poza repozytorium.
+    raw = os.getenv("CONFIG_JSON")
+    if raw:
+        cfg = json.loads(raw)
+    else:
+        with CONFIG_PATH.open(encoding="utf-8") as f:
+            cfg = json.load(f)
     cfg.setdefault("delete_original", True)
     cfg["inbox_channel_ids"] = {int(c) for c in cfg["inbox_channel_ids"]}
     cfg["tags"] = {
